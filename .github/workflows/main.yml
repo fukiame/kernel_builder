@@ -89,7 +89,7 @@ jobs:
         - name: init build env
           run: |
             sudo apt update
-            sudo apt install python3 python-is-python3 llvm lld bc bison ca-certificates curl flex openssl python3 zstd dtc perl wget xz git software-properties-common libssl-dev libc6-dev make zip -y
+            sudo apt install python3 python-is-python3 llvm lld bc bison ca-certificates curl flex openssl python3 zstd device-tree-compiler perl wget xz-utils git software-properties-common libssl-dev libc6-dev make zip -y
             git config --global user.name "John Doe"
             git config --global user.email "idk@example.com"
         - name: show host info

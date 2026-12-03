@@ -71,9 +71,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: 'fedora:40'
+    runs-on: ubuntu-26.04
 
     steps:
         - name: checkout
@@ -90,9 +88,8 @@ jobs:
             bash tg_utils.sh msg "gh $RUN_NUM: workflow started"
         - name: init build env
           run: |
-            dnf group install development-tools -y
-            dnf install llvm lld bc bison ca-certificates curl flex glibc-devel.i686 glibc-devel binutils-devel openssl python3 python2 zstd clang gcc-arm-linux-gnu dtc libxml2 libarchive openssl-devel perl tomsfastmath-devel wget xz -y
-            ln -sf "/usr/bin/python3" /usr/bin/python
+            sudo apt install python3 python-is-python3
+            sudo apt install llvm lld bc bison ca-certificates curl flex openssl python3 zstd dtc libxml2 libarchive openssl-devel perl tomsfastmath-devel wget xz -y
             git config --global user.name "John Doe"
             git config --global user.email "idk@example.com"
         - name: show host info
